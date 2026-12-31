@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>RapiFoto — Penyortir Foto Mentah</title>
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{overflow-x:clip}img{max-width:100%}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#171512;color:#ece8e0;min-height:100vh}
 nav,header,main,footer{position:relative}
 nav{max-width:1240px;margin:auto;padding:20px 24px 0;display:flex;justify-content:space-between;align-items:center}
 .logo{font-weight:600;letter-spacing:-.02em;font-size:20px}.logo span{color:#e8a33d}
 .navpill{font-size:13px;color:#a39d91}
-header{max-width:1240px;margin:auto;padding:48px 24px 32px;display:grid;grid-template-columns:1.08fr .92fr;gap:32px;align-items:center}
+header{max-width:1240px;margin:auto;padding:32px 24px 20px;display:grid;grid-template-columns:1.08fr .92fr;gap:32px;align-items:center}
 .eyebrow{font-size:13px;color:#a39d91;margin:0}
-h1{font-size:clamp(40px,6vw,64px);line-height:1.04;letter-spacing:-.03em;margin:16px 0;font-weight:600;max-width:620px}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.04;letter-spacing:-.03em;margin:16px 0;font-weight:600;max-width:620px}
 .sub{font-size:17px;line-height:1.6;color:#c9c3b6;max-width:560px}
 .chips{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;font-size:13px;color:#a39d91;font-family:ui-monospace,Menlo,Consolas,monospace}
 .surface{background:#1e1b17;border:1px solid rgba(236,232,224,.09);border-radius:16px}
-#drop{padding:32px;min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;border-style:dashed;border-color:rgba(236,232,224,.22)}
+#drop{padding:28px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;border-style:dashed;border-color:rgba(236,232,224,.22)}
 #drop.over{outline:2px solid #e8a33d;outline-offset:-2px;background:#242019}
 .frames{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:auto;padding-bottom:32px}
 .frame{border:1px solid rgba(236,232,224,.14);border-radius:6px;padding:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:#a39d91;line-height:1.7}
@@ -35,7 +35,7 @@ main{max-width:1240px;margin:auto;padding:12px 24px 80px}
 .panel{padding:24px}.panel h2{margin:0 0 6px;font-size:24px;letter-spacing:-.02em;font-weight:600}
 .controls{position:sticky;top:16px}.field{margin-top:20px}
 label{font-size:13px;font-weight:600;display:block;margin-bottom:8px;color:#ece8e0}
-select,input[type=text],input[type=search]{width:100%;padding:12px;border:1px solid rgba(236,232,224,.16);border-radius:8px;background:#171512;color:#ece8e0;font-size:14px}
+select,input[type=text],input[type=search]{width:100%;padding:12px;border:1px solid rgba(236,232,224,.16);border-radius:8px;background:#171512;color:#ece8e0;font-size:16px}
 select option{background:#1e1b17}
 input[type=checkbox]{accent-color:#e8a33d;width:16px;height:16px;vertical-align:-3px}
 .small{font-size:13px;color:#a39d91;line-height:1.55}
@@ -45,7 +45,7 @@ input[type=checkbox]{accent-color:#e8a33d;width:16px;height:16px;vertical-align:
 .download{margin-top:20px;padding-top:20px;border-top:1px solid rgba(236,232,224,.09)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 progress{width:100%;height:8px;accent-color:#e8a33d;margin-top:12px}
-.tablewrap{overflow:auto;margin-top:20px;padding:8px 20px 20px}
+.tablewrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;margin-top:20px;padding:8px 20px 20px}
 table{width:100%;min-width:760px;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 th{padding:12px 8px;text-align:left;color:#a39d91;font-size:13px;font-weight:600;border-bottom:1px solid rgba(236,232,224,.12)}
 td{padding:12px 8px;border-bottom:1px solid rgba(236,232,224,.07);vertical-align:middle}
@@ -53,44 +53,41 @@ td{padding:12px 8px;border-bottom:1px solid rgba(236,232,224,.07);vertical-align
 footer{max-width:1240px;margin:auto;padding:0 24px 40px;color:#a39d91;font-size:13px;line-height:1.6}
 @media(max-width:900px){header{grid-template-columns:1fr;padding-top:32px}.workspace{grid-template-columns:1fr}.controls{position:static}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid rgba(236,232,224,.09)}}
 #summary{display:block;overflow-wrap:break-word}.workspace>*{min-width:0}td:nth-child(2),td:nth-child(5),td:nth-child(7){word-break:keep-all;overflow-wrap:normal}td:nth-child(5){white-space:nowrap}
-@media(max-width:560px){#summary{font-size:18px}.panel{overflow:hidden}nav,header,main,footer{padding-left:16px;padding-right:16px}h1{font-size:40px}.sub{font-size:16px}#drop{min-height:320px;padding:24px}.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:auto;padding-bottom:32px}
+@media(max-width:560px){#summary{font-size:18px}.panel{overflow:hidden}nav,header,main,footer{padding-left:16px;padding-right:16px}h1{font-size:40px}.sub{font-size:16px}#drop{min-height:200px;padding:24px}.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:auto;padding-bottom:32px}
 .frame{border:1px solid rgba(236,232,224,.14);border-radius:6px;padding:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:#a39d91;line-height:1.7}
 .frame b{display:block;color:#ece8e0;font-weight:600}
 .frame i{display:block;height:36px;border-radius:4px;background:#2b2620;margin-bottom:8px}
 .frame:nth-child(2) i{background:#3a2f22}.frame:nth-child(3) i{background:#26302c}.frame:nth-child(4) i{background:#33272b}
 #drop h2{font-size:28px}.panel{padding:20px}.btn{flex:1 1 auto}.stat{padding:16px}}
 </style></head><body>
-<nav><div class="logo">Rapi<span>Foto</span>.</div><div class="navpill">Diproses di browser, tanpa upload</div></nav>
-<header><div><p class="eyebrow">Penyortir foto mentah untuk fotografer</p><h1>Sortir RAW dan JPG jadi folder yang siap kirim.</h1>
-<p class="sub">Masukkan isi kartu memori, kelompokkan per tanggal, tipe, atau awalan nama. Pasangan RAW, JPG, dan XMP tetap satu folder, lalu unduh ZIP beserta daftar CSV.</p>
-<div class="chips"><span>RAW + JPG + XMP</span><span>rename massal</span><span>ZIP + CSV</span></div></div>
-<section class="surface" id="drop"><div class="frames" aria-hidden="true"><div class="frame"><i></i><b>IMG_0001.CR3</b>2026-12-30</div><div class="frame"><i></i><b>IMG_0001.JPG</b>pasangan</div><div class="frame"><i></i><b>IMG_0002.CR3</b>2026-12-30</div><div class="frame"><i></i><b>IMG_0002.XMP</b>pasangan</div></div><h2>Tarik file atau folder ke sini</h2>
-<p class="small">CR2 CR3 NEF ARW DNG RAF ORF RW2 PEF SRW · JPG PNG HEIC TIFF WEBP GIF XMP</p>
-<div class="row"><button class="btn" id="pickFiles">Pilih File</button><button class="btn btn2" id="pickFolder">Pilih Folder</button><button class="btn btn2" id="dummy">File Contoh</button></div>
+<nav><div class="logo">Rapi<span>Foto</span>.</div><div class="navpill">Tanpa upload</div></nav>
+<header><div><h1>RapiFoto</h1><p class="sub">Sortir RAW + JPG. Jadi ZIP rapi.</p></div>
+<section class="surface" id="drop"><h2>Tarik file ke sini</h2>
+<div class="row"><button class="btn" id="pickFiles">File</button><button class="btn btn2" id="pickFolder">Folder</button><button class="btn btn2" id="dummy">Contoh</button></div>
 <input type="file" id="fileInput" multiple hidden><input type="file" id="folderInput" webkitdirectory hidden></section></header>
 <main>
-<section class="stats"><div class="stat"><small>Proses</small><b>Di browser kamu</b></div><div class="stat"><small>Pasangan</small><b>RAW tetap bareng</b></div><div class="stat"><small>Ekspor</small><b>ZIP + daftar CSV</b></div><div class="stat"><small>Upload ke server</small><b>Tidak ada</b></div></section>
+
 <div class="workspace">
-<aside class="surface panel controls"><h2>Atur sortir</h2><p class="small">Semua perubahan langsung kelihatan di daftar.</p>
-<div class="field"><label>Sortir berdasarkan</label><select id="sortBy"><option value="name">Nama file</option><option value="date">Tanggal file</option><option value="size">Ukuran</option><option value="ext">Ekstensi</option></select></div>
+<aside class="surface panel controls"><h2>Atur</h2>
+<div class="field"><label>Sortir</label><select id="sortBy"><option value="name">Nama file</option><option value="date">Tanggal file</option><option value="size">Ukuran</option><option value="ext">Ekstensi</option></select></div>
 <div class="field"><label>Arah</label><select id="sortDir"><option value="1">Naik / A–Z</option><option value="-1">Turun / Z–A</option></select></div>
-<div class="field"><label>Grup folder tujuan</label><select id="groupBy"><option value="date">Tanggal (YYYY-MM-DD)</option><option value="type">Tipe (RAW/JPG/XMP)</option><option value="prefix">Awalan nama file</option><option value="none">Tanpa grup</option></select></div>
-<div class="field"><label>Filter tipe</label><select id="filterType"><option value="all">Semua</option><option value="RAW">RAW</option><option value="JPG">JPG</option><option value="PNG">PNG</option><option value="HEIC">HEIC</option><option value="TIFF">TIFF</option><option value="WEBP">WEBP</option><option value="GIF">GIF</option><option value="XMP">XMP</option></select></div>
-<div class="field"><label>Cari nama</label><input type="search" id="search" placeholder="IMG_..."></div>
-<div class="field"><label><input type="checkbox" id="pairOn" checked> Pasangan satu folder</label><div class="small">RAW+JPG+XMP nama dasar + folder asal sama tidak dipisah.</div></div>
-<div class="field"><label>ZIP/CSV berisi</label><select id="exportScope"><option value="view" selected>Yang tampil saja (default)</option><option value="all">Semua file</option></select><div class="small">Default hanya yang tampil. Jumlah persis ada di tombol.</div></div>
-<div class="field"><label><input type="checkbox" id="renameOn"> Rename massal</label><input type="text" id="pattern" value="{tanggal}_{nomor}_{nama}"><div class="small">Token: {tanggal} {nomor} {nama} {awalan}</div></div>
-<div class="field"><label><input type="checkbox" id="csvPath"> Sertakan path asal di CSV</label><div class="small">Default mati demi privasi — path folder asal tidak ikut CSV/ZIP.</div></div>
+<div class="field"><label>Grup</label><select id="groupBy"><option value="date">Tanggal (YYYY-MM-DD)</option><option value="type">Tipe (RAW/JPG/XMP)</option><option value="prefix">Awalan nama file</option><option value="none">Tanpa grup</option></select></div>
+<div class="field"><label>Filter</label><select id="filterType"><option value="all">Semua</option><option value="RAW">RAW</option><option value="JPG">JPG</option><option value="PNG">PNG</option><option value="HEIC">HEIC</option><option value="TIFF">TIFF</option><option value="WEBP">WEBP</option><option value="GIF">GIF</option><option value="XMP">XMP</option></select></div>
+<div class="field"><label>Cari</label><input type="search" id="search" placeholder="IMG_..."></div>
+<div class="field"><label><input type="checkbox" id="pairOn" checked> Pasangan satu folder</label></div>
+<div class="field"><label>Ekspor</label><select id="exportScope"><option value="view" selected>Yang tampil</option><option value="all">Semua file</option></select></div>
+<div class="field"><label><input type="checkbox" id="renameOn"> Rename massal</label><input type="text" id="pattern" value="{tanggal}_{nomor}_{nama}"><div class="small">{tanggal} {nomor} {nama}</div></div>
+<div class="field"><label><input type="checkbox" id="csvPath"> Path asal di CSV</label></div>
 <div class="field"><label>Nomor rename</label><select id="numberScope"><option value="global">Global</option><option value="folder">Per folder</option></select></div>
 </aside>
-<section><div class="surface panel"><p class="eyebrow">Hasil sortir</p><strong id="summary">Belum ada file.</strong>
+<section><div class="surface panel"><strong id="summary">Belum ada file.</strong>
 <div id="groups" style="margin:14px 0"></div>
-<div class="download"><div class="row"><button class="btn" id="zipBtn" disabled>Download ZIP Hasil Sortir</button><button class="btn btn2" id="csvBtn" disabled>Download CSV Saja</button><button class="btn btn2" id="cancelBtn" hidden>Batalkan ZIP</button><button class="btn btn2" id="clearBtn">Kosongkan</button></div>
-<div class="small" style="margin-top:10px">Batas ZIP: maks 4 GB &amp; 65.535 entri (termasuk _daftar.csv). Di atas 500 MB browser bisa berat, di atas 2 GB bisa kehabisan memori — pakai filter / bagi batch.</div><progress id="prog" value="0" max="100" hidden></progress><div id="status" class="small"></div></div></div>
+<div class="download"><div class="row"><button class="btn" id="zipBtn" disabled>ZIP</button><button class="btn btn2" id="csvBtn" disabled>CSV</button><button class="btn btn2" id="cancelBtn" hidden>Batal</button><button class="btn btn2" id="clearBtn">Kosongkan</button></div>
+<div class="small" style="margin-top:10px">Maks ZIP 4 GB. File besar: bagi batch.</div><progress id="prog" value="0" max="100" hidden></progress><div id="status" class="small"></div></div></div>
 <div class="surface tablewrap"><table><thead><tr><th></th><th>Nama asli</th><th>Tipe</th><th>Ukuran</th><th>Tanggal</th><th>Folder</th><th>Nama hasil</th><th></th></tr></thead>
 <tbody id="tbody"><tr><td colspan="8" class="small">Drop file dulu, atau klik File Contoh.</td></tr></tbody></table><div class="row" style="margin-top:12px"><button class="btn btn2" id="moreBtn" hidden>Tampilkan lagi</button><span class="small" id="renderNote"></span></div></div></section>
 </div></main>
-<footer>Catatan: tanggal memakai tanggal file, belum EXIF tanggal motret. ZIP tanpa kompresi supaya RAW utuh dan cepat — ukuran ZIP ≈ total file asli.</footer>
+<footer>Tanggal = tanggal file.</footer>
 <script>
 const RAW=new Set('cr2 cr3 nef arw dng raf orf rw2 pef srw'.split(' '));
 const ALLOWED=new Set([...RAW,'jpg','jpeg','png','heic','heif','tif','tiff','webp','gif','xmp']);
