@@ -59,6 +59,35 @@ footer{max-width:1240px;margin:auto;padding:0 24px 40px;color:#a39d91;font-size:
 .frame i{display:block;height:36px;border-radius:4px;background:#2b2620;margin-bottom:8px}
 .frame:nth-child(2) i{background:#3a2f22}.frame:nth-child(3) i{background:#26302c}.frame:nth-child(4) i{background:#33272b}
 #drop h2{font-size:28px}.panel{padding:20px}.btn{flex:1 1 auto}.stat{padding:16px}}
+
+/* iOS grouped */
+body{background:#f2f2f7;color:#1c1c1e;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+nav,header,main,footer{max-width:980px}
+.logo span{color:#007aff}.navpill{color:#8e8e93}
+h1{font-size:40px;letter-spacing:-.02em}.sub{color:#8e8e93;font-size:17px}
+.surface{background:#fff;border:0;border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+#drop{border:0;min-height:180px}#drop h2{font-size:22px}
+#drop.over{outline:2px solid #007aff;background:#eef6ff}
+.btn{background:#007aff;color:#fff;border-radius:12px;padding:12px 20px;font-size:16px}
+.btn:hover{background:#0066d6}.btn2{background:#e9e9ee;color:#007aff;border:0}.btn2:hover{background:#dedee5}
+.panel{padding:8px 20px}.panel h2{font-size:20px;padding:16px 0 4px}
+.controls .field{margin:0;padding:14px 0;border-top:1px solid #e5e5ea;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.controls label{font-size:16px;font-weight:400;margin:0}
+.controls select,.controls input[type=search],.controls input[type=text]{width:auto;max-width:58%;border:0;background:#f2f2f7;border-radius:10px;padding:9px 12px;color:#1c1c1e;text-align:right}
+.controls input[type=search]{text-align:left}
+.small{color:#8e8e93}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:999px;background:#e9e9ea;position:relative;cursor:pointer;transition:background .2s;flex:none;vertical-align:middle;margin-left:12px}
+input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:left .2s}
+input[type=checkbox]:checked{background:#34c759}input[type=checkbox]:checked::after{left:22px}
+.seg{display:flex;background:#e9e9ee;border-radius:10px;padding:2px;gap:2px}
+.seg button{border:0;background:transparent;padding:7px 12px;border-radius:8px;font-size:14px;color:#1c1c1e;cursor:pointer}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);font-weight:600}
+.badge{background:#f2f2f7;color:#3a3a3c;border-radius:999px;font-family:inherit}
+.warn{background:#fff3e0;color:#9a5b00}
+th{color:#8e8e93}td{border-bottom-color:#e5e5ea}th{border-bottom-color:#e5e5ea}
+progress{accent-color:#007aff}
+footer{color:#8e8e93}
+@media(max-width:560px){h1{font-size:34px}header{gap:16px}.controls select,.controls input[type=search],.controls input[type=text]{max-width:100%}}
 </style></head><body>
 <nav><div class="logo">Rapi<span>Foto</span>.</div><div class="navpill">Tanpa upload</div></nav>
 <header><div><h1>RapiFoto</h1><p class="sub">Sortir RAW + JPG. Jadi ZIP rapi.</p></div>
@@ -276,5 +305,11 @@ $('zipBtn').onclick=async()=>{const{exportList:list}=computed(),est=zipEstimate(
   $('status').textContent='ZIP selesai: '+list.length+' file + _daftar.csv';
  }catch(err){$('status').textContent='ZIP gagal/dibatalkan: '+err.message}
  $('prog').hidden=true;$('cancelBtn').hidden=true;render()};
+// segmented iOS untuk select 2 opsi
+for(const id of['sortDir','exportScope','numberScope']){const sel=$(id);if(!sel)continue;sel.style.display='none';
+ const seg=document.createElement('div');seg.className='seg';
+ [...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.textContent.replace(' / A–Z','').replace(' / Z–A','');
+  b.className=o.value===sel.value?'on':'';b.onclick=()=>{sel.value=o.value;seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));sel.dispatchEvent(new Event('input',{bubbles:true}))};seg.appendChild(b)});
+ sel.after(seg)}
 render();
 </script></body></html>
