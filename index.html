@@ -2,22 +2,45 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RapiFoto — Penyortir Foto Mentah</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef4ff;color:#10233f}
-header{background:#1266e0;color:#fff;padding:28px 20px}header h1{margin:0 0 6px;font-size:30px}header p{margin:0;opacity:.92}
-main{max-width:1180px;margin:0 auto;padding:18px}
-.card{background:#fff;border-radius:16px;padding:18px;margin:0 0 16px;box-shadow:0 4px 20px rgba(16,35,63,.08)}
-#drop{border:3px dashed #1266e0;border-radius:16px;padding:34px 16px;text-align:center;background:#f5f9ff}
-#drop.over{background:#dbeaff}.btn{background:#1266e0;color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;margin:4px}
-.btn2{background:#e3edff;color:#0b4fae}.btn:disabled{opacity:.45;cursor:not-allowed}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}label{font-size:13px;font-weight:700;display:block;margin-bottom:5px}
-select,input[type=text],input[type=search]{width:100%;padding:11px;border:1px solid #b9cbe6;border-radius:9px;background:#fff}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px;border-bottom:1px solid #e5edf8;text-align:left;vertical-align:middle}
-th{background:#f0f6ff}.thumb{width:54px;height:40px;object-fit:cover;border-radius:6px;background:#dbeaff}
-.badge{display:inline-block;padding:2px 7px;border-radius:99px;background:#dbeaff;font-size:12px;font-weight:700}
-.warn{background:#fff3cd;color:#664d03}.small{font-size:13px;color:#4a5f7d}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-progress{width:100%;height:18px} @media(max-width:700px){table{font-size:12px}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#05060f;color:#f4f6ff;min-height:100vh;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;left:-10%;right:-10%;height:46vh;pointer-events:none;z-index:0;filter:blur(2px)}
+body::before{top:-18vh;background:radial-gradient(55% 90% at 18% 20%,rgba(255,138,76,.75),transparent 60%),radial-gradient(50% 90% at 55% 0%,rgba(236,72,153,.55),transparent 62%),radial-gradient(55% 100% at 88% 15%,rgba(20,184,166,.8),transparent 60%),radial-gradient(70% 90% at 50% 45%,rgba(124,58,237,.45),transparent 65%)}
+body::after{bottom:-24vh;background:radial-gradient(50% 90% at 12% 80%,rgba(20,184,166,.65),transparent 60%),radial-gradient(55% 95% at 52% 100%,rgba(168,85,247,.6),transparent 62%),radial-gradient(50% 90% at 88% 82%,rgba(249,115,22,.65),transparent 60%)}
+header,main{position:relative;z-index:1}
+header{text-align:center;padding:64px 20px 44px}
+header::before{content:"✦";display:block;color:#fff;opacity:.85;margin-bottom:14px}
+header::after{content:"";position:absolute;right:7%;top:58px;width:54px;height:74px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.06) 45%,rgba(20,184,166,.35));clip-path:polygon(28% 0,78% 12%,100% 72%,62% 100%,8% 84%,0 28%);transform:rotate(14deg);opacity:.75}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:rgba(244,246,255,.72);margin:0 0 12px}
+header h1{margin:0;font-size:clamp(52px,10vw,96px);line-height:.92;letter-spacing:-.045em;font-weight:650;color:#fff}
+header p.sub{max-width:640px;margin:18px auto 0;color:rgba(244,246,255,.78);line-height:1.55}
+main{max-width:1180px;margin:0 auto;padding:10px 18px 70px}
+.card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:20px;margin:0 0 16px;box-shadow:0 18px 50px rgba(0,0,0,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#drop{border:1.5px dashed rgba(255,255,255,.35);border-radius:18px;padding:36px 16px;text-align:center;background:rgba(5,6,15,.28)}
+#drop.over{background:rgba(20,184,166,.16);border-color:#2dd4bf}
+.btn{background:#fff;color:#070812;border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;margin:4px;transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn2{background:rgba(255,255,255,.08);color:#f4f6ff;border:1px solid rgba(255,255,255,.22)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+label{font-size:12px;font-weight:700;letter-spacing:.04em;display:block;margin-bottom:6px;color:rgba(244,246,255,.86)}
+select,input[type=text],input[type=search]{width:100%;padding:11px 13px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(5,6,15,.55);color:#f4f6ff}
+select option{background:#0b0d1d;color:#f4f6ff}
+input[type=checkbox]{accent-color:#2dd4bf;width:16px;height:16px;vertical-align:-3px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 9px;border-bottom:1px solid rgba(255,255,255,.09);text-align:left;vertical-align:middle}
+th{background:rgba(255,255,255,.05);color:rgba(244,246,255,.75);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.thumb{width:54px;height:40px;object-fit:cover;border-radius:8px;background:rgba(255,255,255,.12)}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:12px;font-weight:700;margin:2px 0}
+.warn{background:rgba(249,115,22,.22);color:#fed7aa}
+.small{font-size:13px;color:rgba(244,246,255,.66);line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#summary{display:block;width:100%;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;font-size:17px;letter-spacing:-.01em}
+progress{width:100%;height:14px;accent-color:#2dd4bf;margin-top:10px}
+#status{margin-top:8px}
+@media(max-width:700px){header{padding:44px 16px 32px}header::after{display:none}main{padding:6px 12px 56px}.card{padding:16px;border-radius:18px}table{font-size:12px}th,td{padding:8px 6px}.btn{padding:11px 16px}}
 </style></head><body>
-<header><h1>📁 RapiFoto</h1><p>Sortir RAW + JPG hasil motret kamera. Semua proses lokal di browser — file asli tidak di-upload ke server.</p></header>
+<header><p class="eyebrow">Penyortir Foto Mentah</p><h1>RapiFoto</h1><p class="sub">Sortir RAW + JPG hasil motret kamera. Semua proses lokal di browser — file asli tidak di-upload ke server.</p></header>
 <main>
 <section class="card"><div id="drop"><h2>Drop file / folder di sini</h2>
 <p class="small">RAW: CR2 CR3 NEF ARW DNG RAF ORF RW2 PEF SRW · plus JPG PNG HEIC TIFF XMP</p>
