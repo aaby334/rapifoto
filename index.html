@@ -51,14 +51,15 @@ td:first-child{border-left:1px solid rgba(255,255,255,.08);border-radius:16px 0 
 .thumb{width:64px;height:46px;object-fit:cover;border-radius:11px;background:rgba(255,255,255,.12)}
 footer{max-width:1240px;margin:auto;padding:0 22px 44px;color:rgba(255,255,255,.58);font-size:13px;line-height:1.6}
 @media(max-width:900px){header{grid-template-columns:1fr;padding-top:38px}.workspace{grid-template-columns:1fr}.controls{position:static}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat{border-bottom:1px solid rgba(255,255,255,.1)}}
-@media(max-width:560px){nav,header,main,footer{padding-left:14px;padding-right:14px}h1{font-size:66px}.sub{font-size:16px}#drop{min-height:350px;padding:24px}#drop h2{font-size:32px}.panel{padding:19px}.btn{flex:1 1 auto}.stats{grid-template-columns:1fr 1fr}.stat{padding:16px}}
+#summary{display:block;overflow-wrap:break-word}.workspace>*{min-width:0}td:nth-child(2),td:nth-child(5),td:nth-child(7){word-break:keep-all;overflow-wrap:normal}td:nth-child(5){white-space:nowrap}
+@media(max-width:560px){#summary{font-size:19px}.panel{overflow:hidden}nav,header,main,footer{padding-left:14px;padding-right:14px}h1{font-size:66px}.sub{font-size:16px}#drop{min-height:350px;padding:24px}#drop h2{font-size:32px}.panel{padding:19px}.btn{flex:1 1 auto}.stats{grid-template-columns:1fr 1fr}.stat{padding:16px}}
 </style></head><body><div class="grain"></div>
 <nav><div class="logo">Rapi<span>Foto</span>.</div><div class="navpill">100% lokal · tanpa upload</div></nav>
 <header><div><span class="eyebrow">✦ Penyortir Foto Mentah</span><h1>Foto rapi,<br><em>tanpa drama.</em></h1>
 <p class="sub">Sortir RAW + JPG hasil motret kamera jadi folder bersih. Pasangan tetap bareng, rename sekali klik, ZIP siap kirim.</p>
 <div class="chips"><span class="chip">RAW + JPG + XMP</span><span class="chip">Rename massal</span><span class="chip">ZIP + CSV</span><span class="chip">Privasi lokal</span></div></div>
 <section class="glass" id="drop"><h2>Drop file atau folder di sini</h2>
-<p class="small">CR2 CR3 NEF ARW DNG RAF ORF RW2 PEF SRW · JPG PNG HEIC TIFF XMP</p>
+<p class="small">CR2 CR3 NEF ARW DNG RAF ORF RW2 PEF SRW · JPG PNG HEIC TIFF WEBP GIF XMP</p>
 <div class="row"><button class="btn" id="pickFiles">Pilih File</button><button class="btn btn2" id="pickFolder">Pilih Folder</button><button class="btn btn2" id="dummy">File Contoh</button></div>
 <input type="file" id="fileInput" multiple hidden><input type="file" id="folderInput" webkitdirectory hidden></section></header>
 <main>
@@ -68,48 +69,71 @@ footer{max-width:1240px;margin:auto;padding:0 22px 44px;color:rgba(255,255,255,.
 <div class="field"><label>Sortir berdasarkan</label><select id="sortBy"><option value="name">Nama file</option><option value="date">Tanggal file</option><option value="size">Ukuran</option><option value="ext">Ekstensi</option></select></div>
 <div class="field"><label>Arah</label><select id="sortDir"><option value="1">Naik / A–Z</option><option value="-1">Turun / Z–A</option></select></div>
 <div class="field"><label>Grup folder tujuan</label><select id="groupBy"><option value="date">Tanggal (YYYY-MM-DD)</option><option value="type">Tipe (RAW/JPG/XMP)</option><option value="prefix">Awalan nama file</option><option value="none">Tanpa grup</option></select></div>
-<div class="field"><label>Filter tipe</label><select id="filterType"><option value="all">Semua</option><option value="RAW">RAW</option><option value="JPG">JPG</option><option value="PNG">PNG</option><option value="HEIC">HEIC</option><option value="TIFF">TIFF</option><option value="XMP">XMP</option></select></div>
+<div class="field"><label>Filter tipe</label><select id="filterType"><option value="all">Semua</option><option value="RAW">RAW</option><option value="JPG">JPG</option><option value="PNG">PNG</option><option value="HEIC">HEIC</option><option value="TIFF">TIFF</option><option value="WEBP">WEBP</option><option value="GIF">GIF</option><option value="XMP">XMP</option></select></div>
 <div class="field"><label>Cari nama</label><input type="search" id="search" placeholder="IMG_..."></div>
 <div class="field"><label><input type="checkbox" id="pairOn" checked> Pasangan satu folder</label><div class="small">RAW+JPG+XMP nama dasar + folder asal sama tidak dipisah.</div></div>
 <div class="field"><label>ZIP/CSV berisi</label><select id="exportScope"><option value="view" selected>Yang tampil saja (default)</option><option value="all">Semua file</option></select><div class="small">Default hanya yang tampil. Jumlah persis ada di tombol.</div></div>
 <div class="field"><label><input type="checkbox" id="renameOn"> Rename massal</label><input type="text" id="pattern" value="{tanggal}_{nomor}_{nama}"><div class="small">Token: {tanggal} {nomor} {nama} {awalan}</div></div>
+<div class="field"><label><input type="checkbox" id="csvPath"> Sertakan path asal di CSV</label><div class="small">Default mati demi privasi — path folder asal tidak ikut CSV/ZIP.</div></div>
 <div class="field"><label>Nomor rename</label><select id="numberScope"><option value="global">Global</option><option value="folder">Per folder</option></select></div>
 </aside>
 <section><div class="glass panel"><p class="eyebrow">Hasil sortir</p><strong id="summary">Belum ada file.</strong>
 <div id="groups" style="margin:14px 0"></div>
 <div class="download"><div class="row"><button class="btn" id="zipBtn" disabled>Download ZIP Hasil Sortir</button><button class="btn btn2" id="csvBtn" disabled>Download CSV Saja</button><button class="btn btn2" id="cancelBtn" hidden>Batalkan ZIP</button><button class="btn btn2" id="clearBtn">Kosongkan</button></div>
-<progress id="prog" value="0" max="100" hidden></progress><div id="status" class="small"></div></div></div>
+<div class="small" style="margin-top:10px">Batas ZIP: maks 4 GB &amp; 65.535 entri (termasuk _daftar.csv). Di atas 500 MB browser bisa berat, di atas 2 GB bisa kehabisan memori — pakai filter / bagi batch.</div><progress id="prog" value="0" max="100" hidden></progress><div id="status" class="small"></div></div></div>
 <div class="glass tablewrap"><table><thead><tr><th></th><th>Nama asli</th><th>Tipe</th><th>Ukuran</th><th>Tanggal</th><th>Folder</th><th>Nama hasil</th><th></th></tr></thead>
-<tbody id="tbody"><tr><td colspan="8" class="small">Drop file dulu, atau klik File Contoh.</td></tr></tbody></table></div></section>
+<tbody id="tbody"><tr><td colspan="8" class="small">Drop file dulu, atau klik File Contoh.</td></tr></tbody></table><div class="row" style="margin-top:12px"><button class="btn btn2" id="moreBtn" hidden>Tampilkan lagi</button><span class="small" id="renderNote"></span></div></div></section>
 </div></main>
 <footer>Catatan: tanggal memakai tanggal file, belum EXIF tanggal motret. ZIP tanpa kompresi supaya RAW utuh dan cepat — ukuran ZIP ≈ total file asli.</footer>
 <script>
 const RAW=new Set('cr2 cr3 nef arw dng raf orf rw2 pef srw'.split(' '));
-const ALLOWED=new Set([...RAW,'jpg','jpeg','png','heic','heif','tif','tiff','xmp']);
-const TYPE_ORDER={RAW:0,JPG:1,PNG:2,HEIC:3,TIFF:4,XMP:5};
+const ALLOWED=new Set([...RAW,'jpg','jpeg','png','heic','heif','tif','tiff','webp','gif','xmp']);
+const TYPE_ORDER={RAW:0,JPG:1,PNG:2,HEIC:3,TIFF:4,WEBP:5,GIF:6,XMP:7};
+const MAX_FILES=10000,PAGE=200;let renderLimit=PAGE;
 const MAX_ZIP_BYTES=4*1024*1024*1024,MAX_ZIP_ENTRIES=65535;
 let items=[],seq=0,cancelZip=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nat=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'});
 function splitName(n){const i=n.lastIndexOf('.');return i>0?{base:n.slice(0,i),extOrig:n.slice(i+1),ext:n.slice(i+1).toLowerCase()}:{base:n,extOrig:'',ext:''}}
-function typeOf(ext){return RAW.has(ext)?'RAW':(ext==='jpg'||ext==='jpeg')?'JPG':ext==='png'?'PNG':(ext==='heic'||ext==='heif')?'HEIC':(ext==='tif'||ext==='tiff')?'TIFF':ext==='xmp'?'XMP':'other'}
+function typeOf(ext){return RAW.has(ext)?'RAW':(ext==='jpg'||ext==='jpeg')?'JPG':ext==='png'?'PNG':(ext==='heic'||ext==='heif')?'HEIC':(ext==='tif'||ext==='tiff')?'TIFF':ext==='webp'?'WEBP':ext==='gif'?'GIF':ext==='xmp'?'XMP':'other'}
 function fmtSize(b){if(b<1024)return b+' B';const u=['KB','MB','GB'];let i=-1;do{b/=1024;i++}while(b>=1024&&i<2);return b.toFixed(b<10?1:0)+' '+u[i]}
 function dstr(t){const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function dtime(t){const d=new Date(t),p=n=>String(n).padStart(2,'0');return dstr(t)+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
 function prefix(base){const m=base.match(/^[A-Za-z]+/);return m?m[0].toUpperCase():'LAINNYA'}
 function originDir(p){p=String(p||'').replace(/\\/g,'/').replace(/^\//,'');const i=p.lastIndexOf('/');return i>=0?p.slice(0,i):''}
 function revoke(it){if(it.thumb)URL.revokeObjectURL(it.thumb)}
-function addFiles(files,dummy=false){const rejected=[];let added=0;
+function cleanBase(n){let b=String(n).replace(/[\u0000-\u001f\u007f\\/:*?"<>|]/g,'_').replace(/^[. ]+|[. ]+$/g,'');
+ if(/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(b))b='_'+b;return b||'foto'}
+async function magicOk(f,ext){if(f.size===0)return true; // kosong ditandai di daftar
+ const need={jpg:3,jpeg:3,png:8,gif:4,webp:12,tif:4,tiff:4,heic:12,heif:12}[ext];if(!need)return true;
+ let b;try{b=new Uint8Array(await f.slice(0,16).arrayBuffer())}catch{return false}
+ if(b.length<need)return false;
+ const eq=(arr,off=0)=>arr.every((v,i)=>b[off+i]===v),ascii=(t,off=0)=>[...t].every((c,i)=>b[off+i]===c.charCodeAt(0));
+ if(ext==='jpg'||ext==='jpeg')return eq([0xFF,0xD8,0xFF]);
+ if(ext==='png')return eq([0x89,0x50,0x4E,0x47,0x0D,0x0A,0x1A,0x0A]);
+ if(ext==='gif')return ascii('GIF8');
+ if(ext==='webp')return ascii('RIFF')&&ascii('WEBP',8);
+ if(ext==='tif'||ext==='tiff')return eq([0x49,0x49,0x2A,0])||eq([0x4D,0x4D,0,0x2A]);
+ if(ext==='heic'||ext==='heif'){if(!ascii('ftyp',4))return false;
+  const brand=String.fromCharCode(...b.slice(8,12));
+  return['heic','heix','heim','heis','hevc','hevx','mif1','mif2','msf1','heif','avif'].includes(brand)}
+ return true}
+async function addFiles(files,dummy=false){const rejected=[],nyamar=[];let added=0,over=0;
  for(const entry of files){const f=entry.file||entry,path=entry.path||f.webkitRelativePath||f.name;
   const{base,ext,extOrig}=splitName(f.name);
   if(!ALLOWED.has(ext)){rejected.push(f.name);continue}
+  if(items.length>=MAX_FILES){over++;continue}
+  if(!(await magicOk(f,ext))){nyamar.push(f.name);continue}
   items.push({id:++seq,file:f,name:f.name,base,ext,extOrig,type:typeOf(ext),size:f.size,
    date:f.lastModified||Date.now(),dummy,origin:path,originDir:originDir(path),
    thumb:(!dummy&&/^(jpg|jpeg|png|webp|gif)$/.test(ext))?URL.createObjectURL(f):''});added++}
  render();
- if(rejected.length)$('status').textContent='Ditolak '+rejected.length+' file non-foto/XMP: '+rejected.slice(0,5).join(', ')+(rejected.length>5?' …':'');
- else if(added)$('status').textContent=added+' file ditambahkan.';
+ const notes=[];
+ if(nyamar.length)notes.push('Ditolak '+nyamar.length+' file nyamar (isi tidak cocok ekstensi): '+nyamar.slice(0,5).join(', ')+(nyamar.length>5?' …':''));
+ if(rejected.length)notes.push('Ditolak '+rejected.length+' file non-foto/XMP: '+rejected.slice(0,5).join(', ')+(rejected.length>5?' …':''));
+ if(over)notes.push(over+' file tidak ditambah: batas '+MAX_FILES.toLocaleString('id-ID')+' file per sesi.');
+ $('status').textContent=notes.join(' ')||(added?added+' file ditambahkan.':'');
  return added}
 function pairKey(it){return $('pairOn').checked?it.originDir.toLowerCase()+'|'+it.base.toLowerCase():'solo|'+it.id}
 function pairInfo(){const map=new Map();
@@ -144,8 +168,9 @@ function computed(){const list=sorted(),view=viewOf(list);
   const ck=$('numberScope').value==='folder'?folder:'__global';
   if(!seqMap.has(k)){const n=(counters.get(ck)||0)+1;counters.set(ck,n);seqMap.set(k,n)}
   let newBase=pi.base;
-  if(rename)newBase=pat.replaceAll('{tanggal}',dstr(pi.date)).replaceAll('{nomor}',String(seqMap.get(k)).padStart(3,'0'))
-    .replaceAll('{nama}',pi.base).replaceAll('{awalan}',prefix(pi.base)).replace(/[\\/:*?"<>|]/g,'_').trim()||pi.base;
+  if(rename){const tok={tanggal:dstr(pi.date),nomor:String(seqMap.get(k)).padStart(3,'0'),nama:pi.base,awalan:prefix(pi.base)};
+    newBase=pat.replace(/\{(tanggal|nomor|nama|awalan)\}/g,(m,t)=>tok[t])}
+  newBase=cleanBase(newBase);
   let final=newBase+(it.extOrig?'.'+it.extOrig:''),path=(folder?folder+'/':'')+final,c=2;
   while(used.has(path.toLowerCase())){final=newBase+'_'+c+(it.extOrig?'.'+it.extOrig:'');path=(folder?folder+'/':'')+final;c++}
   used.add(path.toLowerCase());it._folder=folder;it._final=final;it._path=path}
@@ -165,13 +190,17 @@ function render(){const{list,view,exportList}=computed();
  const scopeTxt=$('exportScope').value==='all'?'semua':'tampil';
  $('summary').textContent=items.length?`${items.length} file · total ${fmtSize(total)} · tampil ${view.length} · ${hidden} tersembunyi filter`:'Belum ada file.';
  const g=new Map();for(const it of view){const k=it._folder||'(tanpa folder)';if(!g.has(k))g.set(k,{c:0,s:0});const v=g.get(k);v.c++;v.s+=it.size}
- $('groups').innerHTML=[...g.entries()].map(([k,v])=>`<span class="badge">${esc(k)}: ${v.c} file · ${fmtSize(v.s)}</span>`).join(' ');
+ $('groups').innerHTML=[...g.entries()].sort((a,b)=>nat(a[0],b[0])*(+$('sortDir').value)).map(([k,v])=>`<span class="badge">${esc(k)}: ${v.c} file · ${fmtSize(v.s)}</span>`).join(' ');
  $('zipBtn').disabled=$('csvBtn').disabled=!exportList.length;
  $('zipBtn').textContent='Download ZIP ('+exportList.length+' file '+scopeTxt+')';
  $('csvBtn').textContent='Download CSV ('+exportList.length+' file '+scopeTxt+')';
  const block=exportList.length?zipBlock(exportList):'';
  if(block)$('status').textContent=block;
- $('tbody').innerHTML=view.length?view.map(it=>`<tr>
+ const shown=view.slice(0,renderLimit);
+ $('moreBtn').hidden=view.length<=renderLimit;
+ $('moreBtn').textContent='Tampilkan lagi ('+(view.length-renderLimit)+' tersisa)';
+ $('renderNote').textContent=view.length>renderLimit?'Menampilkan '+shown.length+' dari '+view.length+' di tabel — ZIP/CSV tetap sesuai scope di atas.':'';
+ $('tbody').innerHTML=view.length?shown.map(it=>`<tr>
   <td>${it.thumb?`<img class="thumb" src="${it.thumb}">`:`<span class="badge">${esc(it.type)}</span>`}</td>
   <td>${esc(it.name)} ${dup.has(it.name.toLowerCase()+'|'+it.size)?'<span class="badge warn">duplikat?</span>':''}${it.size===0?' <span class="badge warn">kosong</span>':''}<div class="small">${esc(it.origin)}</div></td>
   <td>${esc(it.extOrig||'-')}</td><td>${fmtSize(it.size)}</td><td>${dstr(it.date)}</td>
@@ -183,7 +212,8 @@ $('pickFiles').onclick=()=>$('fileInput').click();$('pickFolder').onclick=()=>$(
 $('fileInput').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
 $('folderInput').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
 $('clearBtn').onclick=()=>{items.forEach(revoke);items=[];$('fileInput').value='';$('folderInput').value='';render();$('status').textContent='Daftar dikosongkan.'};
-for(const id of['sortBy','sortDir','groupBy','filterType','search','renameOn','pattern','pairOn','exportScope','numberScope'])$(id).addEventListener('input',render);
+for(const id of['sortBy','sortDir','groupBy','filterType','search','renameOn','pattern','pairOn','exportScope','numberScope','csvPath'])$(id).addEventListener('input',()=>{renderLimit=PAGE;render()});
+$('moreBtn').onclick=()=>{renderLimit+=PAGE;render()};
 const drop=$('drop');['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
 async function walk(entry,out){if(entry.isFile)await new Promise(r=>entry.file(f=>{out.push({file:f,path:(entry.fullPath||f.name).replace(/^\//,'')});r()},r));
@@ -192,12 +222,17 @@ async function walk(entry,out){if(entry.isFile)await new Promise(r=>entry.file(f
 drop.addEventListener('drop',async e=>{const out=[],ents=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);
  if(ents.length){for(const en of ents)await walk(en,out)}else out.push(...e.dataTransfer.files);addFiles(out)});
 $('dummy').onclick=()=>{items.filter(i=>i.dummy).forEach(revoke);items=items.filter(i=>!i.dummy);
- const mk=(name,size,day,h=10)=>new File(['x'.repeat(size)],name,{lastModified:new Date(2026,11,day,h,0).getTime()});
+ const mk=(name,size,day,h=10)=>{const head=name.endsWith('.JPG')?[0xFF,0xD8,0xFF,0xE0]:[0x78];
+  const buf=new Uint8Array(size);buf.set(head.slice(0,size));buf.fill(0x78,Math.min(head.length,size));
+  return new File([buf],name,{lastModified:new Date(2026,11,day,h,0).getTime()})};
  addFiles([mk('IMG_10.CR3',9000,30),mk('IMG_2.CR3',8000,30),mk('IMG_2.JPG',2000,30,11),mk('IMG_2.XMP',300,31),
  mk('IMG_10.JPG',2100,30),mk('DSC_0001.NEF',9500,31),mk('DSC_0001.JPG',1900,31),mk('PXL_20261231.ARW',8700,31)],true)};
-function csvText(list){const q=s=>'"'+String(s).replaceAll('"','""')+'"';
- return 'nama_asli,nama_hasil,folder_tujuan,path_di_zip,ukuran_byte,tanggal_file_lokal,path_asal\n'+
- list.map(i=>[i.name,i._final,i._folder,i._path,i.size,dtime(i.date),i.origin].map(q).join(',')).join('\n')}
+function csvText(list){const q=s=>{let v=String(s);if(/^[=+\-@\t\r]/.test(v))v="'"+v;
+   return '"'+v.replaceAll('"','""')+'"'};
+ const withPath=$('csvPath')&&$('csvPath').checked;
+ return 'nama_asli,nama_hasil,folder_tujuan,path_di_zip,ukuran_byte,tanggal_file_lokal'+(withPath?',path_asal':'')+'\n'+
+ list.map(i=>{const r=[i.name,i._final,i._folder,i._path,i.size,dtime(i.date)];if(withPath)r.push(i.origin);
+  return r.map(q).join(',')}).join('\n')}
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 $('csvBtn').onclick=()=>{const{exportList}=computed();
  download(new Blob(['\ufeff'+csvText(exportList)],{type:'text/csv;charset=utf-8'}),'daftar-foto.csv')};
@@ -210,7 +245,7 @@ $('cancelBtn').onclick=()=>cancelZip=true;
 $('zipBtn').onclick=async()=>{const{exportList:list}=computed(),est=zipEstimate(list),block=zipBlock(list);
  if(block){$('status').textContent=block;return}
  if(est.total>2*1024*1024*1024&&!confirm('Peringatan besar: perkiraan ZIP '+fmtSize(est.total)+' (batas 4 GB). Browser bisa kehabisan memori. Lanjut?'))return;
- if(est.total>500*1024*1024&&!confirm('Perkiraan ZIP '+fmtSize(est.total)+' termasuk header + CSV. Proses di browser bisa berat. Lanjut?'))return;
+ else if(est.total>500*1024*1024&&!confirm('Perkiraan ZIP '+fmtSize(est.total)+' termasuk header + CSV. Proses di browser bisa berat. Lanjut?'))return;
  cancelZip=false;$('prog').hidden=false;$('cancelBtn').hidden=false;$('zipBtn').disabled=true;
  const enc=new TextEncoder(),parts=[],central=[];let offset=0;
  const entries=[...list.map(i=>({path:i._path,date:i.date,get:async()=>new Uint8Array(await i.file.arrayBuffer())})),
